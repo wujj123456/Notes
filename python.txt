@@ -1,5 +1,18 @@
 Python
 
+/* pip use proxy */
+--proxy <proxy>
+
+/* pip use mirror */
+-i https://pypi.tuna.tsinghua.edu.cn/simple
+
+/* pip configurep proxy */
+~/.config/pip/pip.conf
+```
+[global]
+proxy = http://127.0.0.1:8080
+```
+
 /* wide char support for tabulate */
 pip install -U 'tabulate[widechars]'
 apt install python3-wcwidth
