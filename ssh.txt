@@ -1,5 +1,11 @@
 ssh
 
+/* ssh-agent */
+ssh-agent
+# use set -gx to set variables for fish shell
+ssh-add <path to key>
+ssh-add -l
+
 /* verify sshd config */
 sshd -T
 
