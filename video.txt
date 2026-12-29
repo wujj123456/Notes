@@ -4,3 +4,40 @@ video
 https://wiki.archlinux.org/title/Hardware_video_acceleration#Configuring_VA-API
 echo LIBVA_DRIVER_NAME=nvidia >> /etc/environment
 vainfo
+
+/* frame interpolation */
+REAL Video Enhancer
+
+# Download release and unzip
+https://github.com/TNTwise/REAL-Video-Enhancer/releases
+
+# Verify backend
+python3 backend/rve-backend.py --help
+
+# Install pytorch and tensorrt
+pip install torch torchvision tensorrt
+pip install torch-tensorrt opencv-python -f https://github.com/NVIDIA/Torch-TensorRT/releases
+
+# Download rife model into models/
+https://github.com/hzwer/Practical-RIFE
+
+# Run the command
+# For RTX5080 with enough VRM
+python3 backend/rve-backend.py \
+  -i /path/to/input_8k60.mp4 \
+  -o /path/to/output_8k120.mp4 \
+  -b tensorrt \
+  --precision float16 \
+  --interpolate_model models/rife-v4.26.pkl \
+  --interpolate_factor 2 \
+  --UHD_mode \
+  --scene_detect_method pyscenedetect \
+  --scene_detect_threshold 3.5 \
+  --ffmpeg_path /usr/bin/ffmpeg \
+  --custom_encoder "-c:v hevc_nvenc -preset p5 -rc vbr -cq 17 -pix_fmt yuv420p10le -c:a copy"
+
+# For RTX4070Ti without enough VRAM
+  -b pytorth
+
+# For 90 to 120Hz
+  --interpolate_factor 1.333333
