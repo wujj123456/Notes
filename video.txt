@@ -34,10 +34,13 @@ python3 backend/rve-backend.py \
   --scene_detect_method pyscenedetect \
   --scene_detect_threshold 3.5 \
   --ffmpeg_path /usr/bin/ffmpeg \
-  --custom_encoder "-c:v hevc_nvenc -preset p5 -rc vbr -cq 17 -pix_fmt yuv420p10le -c:a copy"
+  --custom_encoder "-c:v hevc_nvenc -preset p5 -rc vbr -cq 17 -pix_fmt p010le -c:a copy"
 
 # For RTX4070Ti without enough VRAM
   -b pytorth
 
 # For 90 to 120Hz
   --interpolate_factor 1.333333
+
+# av1
+  --custom_encoder "-c:v av1_nvenc -preset p5 -rc vbr -cq 17 -pix_fmt p010le -c:a copy"
