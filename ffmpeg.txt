@@ -1,5 +1,51 @@
 ffmpeg / avconv
 
+/* compare quality of converted video for VR */
+libvmaf build: https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases
+ssim can be used too but matches less of human perception
+
+libvmaf		ssim		quality
+98.5 - 100	0.995 - 1.000	overkill
+95.0 - 98.4	0.985 - 0.994	visually lossless
+91.0 - 94.9	0.970 - 0.984	transparent in motion
+85.0 - 90.9	0.950 - 0.984	noticeable degradation
+< 85.0		< 0.950		bitrate starved
+
+https://docs.aws.amazon.com/mediaconvert/latest/ug/per-frame-metrics-analysis.html
+https://streaminglearningcenter.com/codecs/finding-the-just-noticeable-difference-with-netflix-vmaf.html
+
+# first sample one frame to check frame alignment
+ffmpeg -i 120fps_output.mp4 -i 60fps_source.mp4 \
+  -lavfi "[0:v]select='eq(n\,1200)',format=yuv420p[dist]; \
+          [1:v]select='eq(n\,600)',format=yuv420p[ref]; \
+          [dist][ref]libvmaf" \
+  -vframes 1 -f null -
+
+# sample one frame per second
+ffmpeg -hwaccel cuda -i 120fps_output.mp4 -hwaccel cuda -i 60fps_source.mp4 \
+  -lavfi "[0:v]select='not(mod(n\,120))',format=yuv420p,setpts=N/TB[dist]; \
+          [1:v]select='not(mod(n\,60))',format=yuv420p,setpts=N/TB[ref]; \
+          [dist][ref]libvmaf" \
+  -f null -
+
+# acceleration if available
+ffmpeg -hwaccel cuda ...
+
+# use a different libvmaf model
+https://github.com/Netflix/vmaf/blob/master/resource/doc/models_v1.md
+[dist][ref]libvmaf=model='version=vmaf_v1.0.16_1d5h_2160'
+
+/* tune bit rate */
+-b:v (Target Average)
+	The average bitrate across the entire video (sets final file size).
+-maxrate (Peak Ceiling)
+	The highest instantaneous bitrate the encoder is allowed to hit during complex motion.
+	Generally 1.5x - 1.75x of -b:v
+	Should be lower than hardware decoder limit
+-bufsize (Burst Window)
+	How much "extra data" can accumulate in the buffer before -maxrate clamps down.
+	2x of -maxrate but depends on motion
+
 /* select streams and combine into a new video */
 ffmpeg -i 1.mp4 -itsoffset 1.0 -i 2.mp4 -c copy -map 1:v:0 -map 0:a:0 -map_metadata 1 output.mp4
 -itsoffset: offset time
