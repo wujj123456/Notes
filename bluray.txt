@@ -1,0 +1,22 @@
+bluray
+
+/* KEYDB.cfg for aacs */
+https://vlc-bluray.whoknowsmy.name/
+Download to
+Windows: C:\ProgramData\aacs\KEYDB.cfg
+Linux: ~/.config/aacs/KEYDB.cfg
+
+/* libaacs */
+download libaacs and copy into VLC directory
+https://github.com/KnugiHK/libaacs-libbdplus-windows/releases
+
+/* play bluray */
+mpv bd:// --bluray-device=<file or device>
+
+/* rip to unencrypted bluray from encrypted iso */
+get KEYDB.cfg as above
+start Xreveal first
+mount the Bluray with WinCDEmu -> Disc type "BD-ROM"
+right click xreveal tray icon -> rip to iso
+ignore last sector read errors
+verify UDF 2.50 with 7z -> open archive -> properties

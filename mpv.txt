@@ -10,6 +10,6 @@ shift + .
 /* play bluray */
 mpv bd:// --bluray-device=<file or device>
 
-/* aacs */
+/* aacs for encrypted bluray */
 https://vlc-bluray.whoknowsmy.name/
 Download to ~/.config/aacs/KEYDB.cfg
