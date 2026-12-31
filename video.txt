@@ -47,3 +47,6 @@ python3 backend/rve-backend.py \
 
 # For downloaded av1 videos from youtube
   --custom_encoder "... -cq 23 ..."
+
+# Note that -cq overrides b:v for hevc_nvenc
+  --custom_encoder "... -multipass fullres -rc vbr -b:v 50M -maxrate 75M -bufsize 150M ..."
