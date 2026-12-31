@@ -1,0 +1,9 @@
+tune2fs
+
+https://unix.stackexchange.com/questions/352077/why-does-size-and-used-space-in-df-output-contradict-available-space
+
+/* check reserved blocks for ext4 */
+tune2fs -l /dev/md2 | grep "Reserved block count:"
+
+/* reduce reserved block percentage */
+tune2fs -m 0 /dev/md2
