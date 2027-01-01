@@ -6,6 +6,9 @@ sudo update-alternatives --set sudo /usr/bin/sudo.ws
 /* remove all disabled snaps */
 snap list --all | awk '/disabled/{print $1, $3}' | while read snapname revision; do sudo snap remove --purge "$snapname" --revision "$revision"; done
 
+/* limit snap versions */
+snap set system refresh.retain=2
+
 /* ubuntu 25.10 amdgpu gdm crash */
 https://medium.com/@techstoriesonline/fixing-gdm-login-screen-failure-after-ubuntu-25-10-31a6473e52e6
 sudo mv /etc/ld.so.conf.d/20-amdgpu.conf /etc/ld.so.conf.d/20-amdgpu.conf.disabled
